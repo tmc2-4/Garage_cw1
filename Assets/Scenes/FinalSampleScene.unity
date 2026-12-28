@@ -2934,13 +2934,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 282778293}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.7, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: 0.8346979, z: 0.5507081, w: 0}
+  m_LocalPosition: {x: 0, y: -0.0571, z: 0.0534}
+  m_LocalScale: {x: 0.02, y: 0.020000001, z: 0.020000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1524146897}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 1319923996}
+  m_LocalEulerAnglesHint: {x: -66.831, y: 180, z: 0}
 --- !u!114 &282778299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3232,6 +3232,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 303550388}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &312732518 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+  m_PrefabInstance: {fileID: 1319923995}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &315731080
 GameObject:
   m_ObjectHideFlags: 0
@@ -4566,7 +4571,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableParts
   partName: Chassis
   partDescription: Core structual unit of the vehichle
-  promptUI: {fileID: 621180923}
   rotationSpeed: 5
 --- !u!114 &407810599
 MonoBehaviour:
@@ -5345,6 +5349,96 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 480528256}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &496526759
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+  m_PrefabInstance: {fileID: 1624049127}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 496526762}
+  - component: {fileID: 496526761}
+  - component: {fileID: 496526760}
+  m_Layer: 0
+  m_Name: legoBody
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!23 &496526760
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+  m_PrefabInstance: {fileID: 1624049127}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496526759}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: -876546973899608171, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &496526761
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: -5754084199372789682, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+  m_PrefabInstance: {fileID: 1624049127}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496526759}
+  m_Mesh: {fileID: -5495902117074765545, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+--- !u!4 &496526762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+  m_PrefabInstance: {fileID: 1624049127}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496526759}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.88, y: 5.12, z: -1.0155629}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &530621423
 GameObject:
   m_ObjectHideFlags: 0
@@ -7182,7 +7276,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableParts
   partName: Left thruster
   partDescription: 'Standard left thruster unit for vehichle assembly '
-  promptUI: {fileID: 621180923}
   rotationSpeed: 5
 --- !u!114 &751941250
 MonoBehaviour:
@@ -7701,7 +7794,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableParts
   partName: Cockpit
   partDescription: Main pilot cabin equipped with flight controls
-  promptUI: {fileID: 621180923}
   rotationSpeed: 5
 --- !u!1 &788168937
 GameObject:
@@ -12239,6 +12331,108 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1296164317}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1319923995
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1524146897}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7072302
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7069834
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -89.98
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      propertyPath: m_Name
+      value: legoBodyCompleteAnim
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 282778298}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1319923997}
+  m_SourcePrefab: {fileID: 100100000, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+--- !u!4 &1319923996 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e661061a98a1d84790316ea691e4b4b, type: 3}
+  m_PrefabInstance: {fileID: 1319923995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1319923997
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312732518}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6f61a57ee90c1ef48adf901b3409f0dc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1324577585
 GameObject:
   m_ObjectHideFlags: 0
@@ -13690,7 +13884,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 282778298}
+  - {fileID: 1319923996}
   m_Father: {fileID: 756158562}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1524146898
@@ -13710,7 +13904,8 @@ MonoBehaviour:
   acc: 10
   dec: 10
   mouseSensitivity: 180
-  playerCamera: {fileID: 282778298}
+  playerCamera: {fileID: 0}
+  legoAnimator: {fileID: 1319923997}
 --- !u!143 &1524146899
 CharacterController:
   m_ObjectHideFlags: 0
@@ -14302,7 +14497,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableParts
   partName: Power core
   partDescription: High-output energy core providing primary power distribution and proves power to all ship systems
-  promptUI: {fileID: 621180923}
   rotationSpeed: 5
 --- !u!1 &1586048641
 GameObject:
@@ -14611,6 +14805,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1622980012}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1624049127
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.88
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.12
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.0155629
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
+      propertyPath: m_Name
+      value: legoBody
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a26db71ad44880042b4a1d0b7857f6ff, type: 3}
 --- !u!1 &1646889446
 GameObject:
   m_ObjectHideFlags: 0
@@ -17960,7 +18211,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableParts
   partName: Right Thruster
   partDescription: Standard right thruster unit for vehichle assembly
-  promptUI: {fileID: 621180923}
   rotationSpeed: 5
 --- !u!114 &1984624025
 MonoBehaviour:
@@ -18975,3 +19225,4 @@ SceneRoots:
   - {fileID: 1192374223}
   - {fileID: 801419199}
   - {fileID: 255565084}
+  - {fileID: 1624049127}

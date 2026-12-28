@@ -14,6 +14,8 @@ public class FirstPersonController : MonoBehaviour
     [Header("Camera")]
     public Transform playerCamera;
 
+    public Animator legoAnimator;
+
     private Transform inspectionCameraPosRef;
     private float verticalRotation = 0f;
 
@@ -40,7 +42,7 @@ public class FirstPersonController : MonoBehaviour
         if (isInspecting)
         {
             GameObject camObj = GameObject.Find("InspectionCameraPos");
-            if (camObj != null && Camera.main != null)
+            if (camObj != null && Camera.main != null && playerCamera != null)
             {
                 playerCamera.position = camObj.transform.position;
                 playerCamera.rotation = camObj.transform.rotation;
@@ -63,7 +65,17 @@ public class FirstPersonController : MonoBehaviour
         if (Input.GetKey("a")) moveX -= 1f;
         if (Input.GetKey("d")) moveX += 1f;
 
+        bool isMoving = moveX != 0f || moveZ != 0f;
+        if (legoAnimator != null)
+        {
+            legoAnimator.SetBool("isMoving", isMoving);
+        }
+
         Vector3 move = transform.right * moveX + transform.forward * moveZ;
+        if (move.sqrMagnitude > 1f)
+        {
+            move.Normalize();
+        }
 
         if (controller != null)
         {
@@ -86,7 +98,7 @@ public class FirstPersonController : MonoBehaviour
 
         transform.Rotate(0, mouseX, 0);
 
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.F) && playerCamera != null)
         {
             Ray ray = new Ray(playerCamera.position, playerCamera.forward);
             RaycastHit[] hits = Physics.RaycastAll(ray, 10f);
