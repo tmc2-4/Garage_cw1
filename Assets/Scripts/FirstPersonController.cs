@@ -13,6 +13,7 @@ public class FirstPersonController : MonoBehaviour
 
     [Header("Camera")]
     public Transform playerCamera;
+    public Transform raycastCamera;
 
     public Animator legoAnimator;
 
@@ -57,6 +58,8 @@ public class FirstPersonController : MonoBehaviour
 
         }
 
+
+
         float moveX = 0f;
         float moveZ = 0f;
 
@@ -98,26 +101,24 @@ public class FirstPersonController : MonoBehaviour
 
         transform.Rotate(0, mouseX, 0);
 
-        if (Input.GetKeyDown(KeyCode.F) && playerCamera != null)
+        if (Input.GetKeyDown(KeyCode.F) && raycastCamera != null)
         {
-            Ray ray = new Ray(playerCamera.position, playerCamera.forward);
-            RaycastHit[] hits = Physics.RaycastAll(ray, 10f);
-
-            foreach (RaycastHit hit in hits)
+            Ray ray =  Camera.main.ScreenPointToRay(Input.mousePosition);
+           
+            if (Physics.Raycast(ray, out RaycastHit hit, 10f))
             {
-                InteractableParts interactable = hit.collider.GetComponent<InteractableParts>();
-
-                if (interactable == null)
-                {
-                    interactable = hit.collider.GetComponentInParent<InteractableParts>();
-
-                }
+                Debug.Log($"Hit {hit.collider.name}");
+                InteractableParts interactable = hit.collider.GetComponentInParent<InteractableParts>();
                 if (interactable != null)
                 {
+                  
                     Debug.Log($"Hit {interactable.partName}");
                     interactable.InspectingPart();
-                    break;
                 }
+            }
+            else
+            {
+                Debug.Log("No raycast hit.");
             }
         }
     }
