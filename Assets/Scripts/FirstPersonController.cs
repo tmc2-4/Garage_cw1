@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class FirstPersonController : MonoBehaviour
 {
@@ -14,7 +16,14 @@ public class FirstPersonController : MonoBehaviour
     [Header("Camera")]
     public Transform playerCamera;
     public Transform raycastCamera;
-
+   
+    [Header("UI Prompts")]
+    public GameObject promptObject;
+    public TMP_Text promptText;
+    public GameObject crosshairObject;
+    public GameObject inspectionPanel;
+  
+    
     public Animator legoAnimator;
 
     private Transform inspectionCameraPosRef;
@@ -36,12 +45,16 @@ public class FirstPersonController : MonoBehaviour
         {
             inspectionCameraPosRef = camPosObj.transform;
         }
+
+        if (promptObject != null) promptObject.SetActive(false);
     }
 
     void Update()
     {
         if (isInspecting)
         {
+            if (promptObject != null) promptObject.SetActive(false);
+
             GameObject camObj = GameObject.Find("InspectionCameraPos");
             if (camObj != null && Camera.main != null && playerCamera != null)
             {
@@ -101,6 +114,8 @@ public class FirstPersonController : MonoBehaviour
 
         transform.Rotate(0, mouseX, 0);
 
+        UpdatePrompt();
+
         if (Input.GetKeyDown(KeyCode.F) && raycastCamera != null)
         {
             Ray ray =  Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -123,6 +138,28 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
+
+    void UpdatePrompt()
+    {
+        if (promptObject == null || Camera.main == null) return;
+
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        if (Physics.Raycast(ray, out RaycastHit hit, 10f))
+        {
+            InteractableParts interactable = hit.collider.GetComponentInParent<InteractableParts>();
+            if (interactable != null)
+            {
+                promptObject.SetActive(true);
+                if (promptText != null)
+                {
+                    promptText.text = $"Press F to inspect {interactable.partName}";
+                }
+                return;
+                
+            }
+        }
+        promptObject.SetActive(false);
+    }
     void ExitInspection()
     {
         isInspecting = false;
