@@ -22,8 +22,12 @@ public class FirstPersonController : MonoBehaviour
     public TMP_Text promptText;
     public GameObject crosshairObject;
     public GameObject inspectionPanel;
-  
-    
+
+    public TMP_Text inspectionTitleText;
+    public TMP_Text inspectionSpecText;
+    public TMP_Text inspectionHintText;
+
+
     public Animator legoAnimator;
 
     private Transform inspectionCameraPosRef;
@@ -47,6 +51,7 @@ public class FirstPersonController : MonoBehaviour
         }
 
         if (promptObject != null) promptObject.SetActive(false);
+        if (inspectionPanel != null) inspectionPanel.SetActive(false);
     }
 
     void Update()
@@ -160,16 +165,48 @@ public class FirstPersonController : MonoBehaviour
         }
         promptObject.SetActive(false);
     }
+
+
+    public void OpenInspectionPanel(Collider hitCollider)
+    {
+        if (inspectionPanel == null) return;
+
+        InteractableParts part = hitCollider != null
+            ? hitCollider.GetComponentInParent<InteractableParts>()
+            : null; 
+        if (inspectionTitleText != null) 
+            inspectionTitleText.text = part != null ? part.partName : "Part";
+
+        if (inspectionSpecText != null)
+            inspectionSpecText.text = part != null ? part.partDescription : "";
+
+        if (inspectionHintText != null)
+            inspectionHintText.text = "Press ESC to exit.";
+
+        if (promptObject != null)
+            promptObject.SetActive(false);
+
+        inspectionPanel.SetActive(true);
+    }
+
+    public void CloseInspectionPanel(bool stillAimingAtInspectable = false)
+    { 
+        if (inspectionPanel != null)
+            inspectionPanel.SetActive(false);
+
+        if (promptObject != null)
+            promptObject.SetActive(stillAimingAtInspectable);
+    }
+
     void ExitInspection()
     {
         isInspecting = false;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        GameObject panelObj = GameObject.Find("InspectionPanel");
-        if (panelObj != null)
+        if (inspectionPanel != null)
         {
-            panelObj.SetActive(false);
+            inspectionPanel.SetActive(false);
         }
 
         InteractableParts.RestoreCamera();

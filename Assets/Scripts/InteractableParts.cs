@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class InteractableParts : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class InteractableParts : MonoBehaviour
     private bool isThisPartBeingInspected = false;
     public float rotationSpeed = 5f;
 
+    private static FirstPersonController cachedController;
+
     void Update()
     {
         if (FirstPersonController.isInspecting == false)
@@ -32,10 +35,8 @@ public class InteractableParts : MonoBehaviour
                 {
                     InteractableParts part = hit.collider.GetComponent<InteractableParts>();
 
-
-                    if (hit.collider.gameObject == gameObject)
+                    if (part == this)
                     {
-                      
                         if (Input.GetKeyDown(KeyCode.F))
                         {
                             InspectingPart();
@@ -64,6 +65,11 @@ public class InteractableParts : MonoBehaviour
         {
             GameObject camObj = GameObject.Find("InspectionCameraPos");
             if (camObj != null) inspectionCamPos = camObj.transform;
+        }
+
+        if (cachedController == null)
+        {
+            cachedController = FindFirstObjectByType<FirstPersonController>();
         }
     }
 
@@ -99,7 +105,14 @@ public class InteractableParts : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        
+
+        if (cachedController == null)
+            cachedController = FindFirstObjectByType<FirstPersonController>();
+
+        if (cachedController != null) 
+        {
+            cachedController.OpenInspectionPanel(GetComponentInChildren<Collider>());
+        }
     }
 
     public static void RestoreCamera()
@@ -116,5 +129,15 @@ public class InteractableParts : MonoBehaviour
             activeInspectedPart.isThisPartBeingInspected = false;
             activeInspectedPart = null;
         }
+
+
+        if (cachedController == null)
+            cachedController = FindFirstObjectByType<FirstPersonController>();
+
+        if (cachedController != null)
+        {
+            cachedController.CloseInspectionPanel(false);
+        }
+
     }
 }
