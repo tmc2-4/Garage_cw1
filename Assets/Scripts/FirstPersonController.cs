@@ -35,7 +35,11 @@ public class FirstPersonController : MonoBehaviour
 
     private CharacterController controller;
 
+    private InteractableParts currentHoveredPart;
+
     public static bool isInspecting = false;
+
+   
 
     void Start()
     {
@@ -58,6 +62,7 @@ public class FirstPersonController : MonoBehaviour
     {
         if (isInspecting)
         {
+            ClearHoveredPart();
             if (promptObject != null) promptObject.SetActive(false);
 
             GameObject camObj = GameObject.Find("InspectionCameraPos");
@@ -123,25 +128,31 @@ public class FirstPersonController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.F) && raycastCamera != null)
         {
-            Ray ray =  Camera.main.ScreenPointToRay(Input.mousePosition);
-           
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(ray, out RaycastHit hit, 10f))
             {
-                Debug.Log($"Hit {hit.collider.name}");
+
                 InteractableParts interactable = hit.collider.GetComponentInParent<InteractableParts>();
                 if (interactable != null)
                 {
-                  
-                    Debug.Log($"Hit {interactable.partName}");
+
+                    ClearHoveredPart();
                     interactable.InspectingPart();
                 }
             }
-            else
-            {
-                Debug.Log("No raycast hit.");
-            }
         }
     }
+
+
+    void ClearHoveredPart()
+    {
+         if (currentHoveredPart != null)
+         {
+             currentHoveredPart.SetHovered(false);
+             currentHoveredPart = null;
+         }
+     }
+    
 
 
     void UpdatePrompt()
@@ -154,15 +165,26 @@ public class FirstPersonController : MonoBehaviour
             InteractableParts interactable = hit.collider.GetComponentInParent<InteractableParts>();
             if (interactable != null)
             {
+
+                if (currentHoveredPart != interactable)
+                {
+                   ClearHoveredPart();
+                   currentHoveredPart = interactable;
+                   currentHoveredPart.SetHovered(true);
+                }
+
                 promptObject.SetActive(true);
                 if (promptText != null)
                 {
                     promptText.text = $"Press F to inspect {interactable.partName}";
                 }
                 return;
-                
+
             }
+
         }
+
+        ClearHoveredPart();
         promptObject.SetActive(false);
     }
 
@@ -200,6 +222,7 @@ public class FirstPersonController : MonoBehaviour
 
     void ExitInspection()
     {
+        ClearHoveredPart();
         isInspecting = false;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

@@ -7,9 +7,12 @@ public class InteractableParts : MonoBehaviour
     public string partName; [TextArea(3, 10)]
     public string partDescription;
 
-   
+    [Header("Hover Vehicle Components")]
+    [SerializeField] private Color highlightColor = new Color(0f, 0.85f, 1f);
+    [SerializeField] private float highlightIntensity = 0.3f;
 
- 
+
+
     private static Transform inspectionCamPos;
     private static Vector3 originalCamPos;
     private static Quaternion originalCamRot;
@@ -21,32 +24,20 @@ public class InteractableParts : MonoBehaviour
 
     private static FirstPersonController cachedController;
 
+    private Renderer partRenderer;
+    private Color originalEmission;
+
+    void Awake()
+    {
+        partRenderer = GetComponentInChildren<Renderer>();
+        if (partRenderer != null)
+        {
+            originalEmission = partRenderer.material.GetColor("_EmissionColor");
+        }
+    }
+
     void Update()
     {
-        if (FirstPersonController.isInspecting == false)
-        {
-            if (Camera.main != null)
-            {
-                Ray lookRay = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
-                RaycastHit hit;
-                float maxDistance = 8f;
-
-                if (Physics.Raycast(lookRay, out hit, maxDistance))
-                {
-                    InteractableParts part = hit.collider.GetComponent<InteractableParts>();
-
-                    if (part == this)
-                    {
-                        if (Input.GetKeyDown(KeyCode.F))
-                        {
-                            InspectingPart();
-                        }
-                    }
-                }
-            } 
-        }
-        
-
         if (isThisPartBeingInspected && Input.GetMouseButton(0))
 
         {
@@ -59,8 +50,7 @@ public class InteractableParts : MonoBehaviour
 
     void Start()
     {
-      
-
+  
         if(inspectionCamPos == null)
         {
             GameObject camObj = GameObject.Find("InspectionCameraPos");
@@ -73,9 +63,34 @@ public class InteractableParts : MonoBehaviour
         }
     }
 
+    public void SetHovered(bool hovered)
+    {
+        SetHighlight(hovered);
+    }
+
+        void SetHighlight(bool active)
+        {
+            if (partRenderer == null) return;
+
+            Material mat = partRenderer.material;
+            Debug.Log($"Setting highlight for {partName} to {active}");
+        
+            if (active)
+            {
+                mat.EnableKeyword("_EMISSION");
+                mat.SetColor("_EmissionColor", highlightColor * highlightIntensity);
+            }
+            else
+            {
+                mat.SetColor("_EmissionColor", originalEmission);
+            }
+        }
+
     public void InspectingPart()
     {
-       Debug.Log($"Inspecting {partName}: {partDescription}");
+
+        SetHighlight(false);
+        Debug.Log($"Inspecting {partName}: {partDescription}");
 
         
 
@@ -126,6 +141,7 @@ public class InteractableParts : MonoBehaviour
 
         if (activeInspectedPart !=null)
         {
+            activeInspectedPart.SetHighlight(false);
             activeInspectedPart.isThisPartBeingInspected = false;
             activeInspectedPart = null;
         }
@@ -138,6 +154,6 @@ public class InteractableParts : MonoBehaviour
         {
             cachedController.CloseInspectionPanel(false);
         }
-
     }
 }
+
